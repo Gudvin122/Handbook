@@ -1,4 +1,4 @@
-public class Address {
+public class Address implements Cloneable{
     private String city;
     private String street;
     private String home;
@@ -31,6 +31,14 @@ public class Address {
 
     public void setStreet(String street) {
         this.street = street;
+    }
+
+    public Address clone(){
+        try{
+            return (Address) super.clone();
+        }catch (CloneNotSupportedException e){
+            throw new AssertionError(e);
+        }
     }
 
     @Override

@@ -1,4 +1,5 @@
 import java.util.List;
+import java.util.Objects;
 
 public final class User {
     private final String userName;
@@ -6,11 +7,13 @@ public final class User {
 
     public User(String userName, Address address) {
         this.userName = userName;
-        this.address = new Address(address.getCity(), address.getStreet(), address.getHome());
+        this.address = Objects.requireNonNull(address,
+                "address must not be null").clone();
+
     }
 
     public Address getAddress() {
-        return new Address(address.getCity(), address.getStreet(), address.getHome());
+        return address.clone();
     }
 
     public String getUserName() {
